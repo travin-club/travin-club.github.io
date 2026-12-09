@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#00695c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Турклуб Травина">
+  <title>Турклуб им. Глеба Травина — Календарь</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="preconnect" href="https://docs.google.com">
+  <link rel="stylesheet" href="./styles.css?v=11">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <img src="./icons/icon-192.png" alt="" class="brand-icon" width="36" height="36">
+          <div class="brand-text">
+            <div class="brand-title">Турклуб им. Глеба Травина</div>
+            <div class="brand-subtitle">Календарь событий</div>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-btn" id="aboutBtn" aria-label="О приложении" title="О приложении">i</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="calendar-card card">
+        <div class="month-nav">
+          <button class="nav-btn" id="prevMonth" aria-label="Предыдущий месяц">&#8249;</button>
+          <div class="month-title-wrap">
+            <h1 class="month-title" id="monthTitle">—</h1>
+            <button class="today-btn" id="todayBtn" type="button">Сегодня</button>
+          </div>
+          <button class="nav-btn" id="nextMonth" aria-label="Следующий месяц">&#8250;</button>
+        </div>
+
+        <div class="weekdays" aria-hidden="true">
+          <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
+        </div>
+        <div class="month-grid" id="monthGrid" role="grid" aria-label="Календарь месяца"></div>
+
+      </section>
+
+      <section class="events-section">
+        <div class="section-head">
+          <h2 class="section-title" id="eventsTitle">Ближайшие события</h2>
+          <div class="section-meta" id="eventsMeta"></div>
+        </div>
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+        <div id="eventsList" class="events-list"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div>Турклуб им. Глеба Травина · Камчатка</div>
+      <div class="footer-links">
+        <a href="https://vk.ru/tourclubkamchatka" target="_blank" rel="noopener noreferrer">Мы ВКонтакте</a>
+      </div>
+      <div class="muted" id="appVersion" style="margin-top:6px;font-size:.75rem;color:#888;">Разработка и дизайн - Перешеин Роман</div>
+    </footer>
+  </div>
+
+  <dialog class="about-dialog" id="aboutDialog">
+    <div class="dialog-card">
+      <h2>О приложении</h2>
+      <p><strong>Календарь событий</strong> Клуба туристов имени Глеба Травина.</p>
+      <p>Веб-версия для iPhone и других устройств. Данные загружаются из общей таблицы событий клуба.</p>
+      <p class="muted">Совет для iPhone: откройте страницу в Safari, нажмите «Поделиться» → «На экран „Домой“», чтобы использовать как приложение.</p>
+      <div class="dialog-actions">
+        <button class="btn" id="closeAbout" type="button">Закрыть</button>
+      </div>
+    </div>
+  </dialog>
+
+  <template id="eventCardTemplate">
+    <article class="event-card card">
+      <div class="event-top">
+        <span class="type-badge"></span>
+        <span class="done-badge" hidden>ЗАВЕРШЕНО</span>
+        <button class="reminder-btn" type="button" title="Добавить в календарь" aria-label="Добавить в календарь">🔔</button>
+      </div>
+      <h3 class="event-title"></h3>
+      <div class="event-meta">
+        <div class="event-date"></div>
+        <div class="event-time"></div>
+        <div class="event-location"></div>
+      </div>
+      <p class="event-short"></p>
+      <div class="event-full" hidden></div>
+      <div class="event-actions">
+        <button class="expand-btn" type="button" hidden>Подробнее</button>
+      </div>
+    </article>
+  </template>
+
+  <script src="./app.js?v=11" defer></script>
+</body>
+</html>

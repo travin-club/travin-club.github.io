@@ -1,0 +1,27 @@
+name: Sync web from TravinCalendar
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: travin-club/TravinCalendar
+          path: src
+      - name: Copy web
+        run: |
+          rsync -a --delete --exclude=.git --exclude=.github src/web/ ./
+          touch .nojekyll
+      - name: Commit and push
+        run: |
+          git config user.name "travin-club"
+          git config user.email "ivanbakfreesplit@gmail.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Sync web from TravinCalendar"
+          git push
